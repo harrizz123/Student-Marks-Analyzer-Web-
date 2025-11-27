@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Marks Analyzer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6ff;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #3f51b5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .container {
+      width: 90%;
+      max-width: 500px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+    input {
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #3f51b5;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #303f9f;
+    }
+    .result-box {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #e8eaff;
+      display: none;
+    }
+    .result-box h3 {
+      margin-top: 0;
+      color: #3f51b5;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 14px;
+      color: #666;
+      padding-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>Student Marks Analyzer</header>
+
+  <div class="container">
+    <label>Enter Marks (comma separated):</label>
+    <input type="text" id="marksInput" placeholder="Example: 78, 92, 45, 66, 89" />
+    <button onclick="analyzeMarks()">Analyze</button>
+
+    <div class="result-box" id="resultBox">
+      <h3>Analysis Report</h3>
+      <p id="highest"></p>
+      <p id="lowest"></p>
+      <p id="average"></p>
+      <p id="passed"></p>
+      <p id="failed"></p>
+    </div>
+  </div>
+
+  <div class="footer">Developed using HTML, CSS & JavaScript</div>
+
+  <script>
+    function analyzeMarks() {
+      const input = document.getElementById('marksInput').value;
+      if (!input.trim()) {
+        alert('Please enter marks!');
+        return;
+      }
+
+      const marks = input.split(',').map(m => parseInt(m.trim())).filter(n => !isNaN(n));
+
+      if (marks.length === 0) {
+        alert('Invalid input!');
+        return;
+      }
+
+      let max = marks[0];
+      let min = marks[0];
+      let sum = 0;
+      let passCount = 0;
+
+      for (let m of marks) {
+        if (m > max) max = m;
+        if (m < min) min = m;
+        sum += m;
+        if (m >= 40) passCount++;
+      }
+
+      const avg = (sum / marks.length).toFixed(2);
+      const failCount = marks.length - passCount;
+
+      document.getElementById('highest').innerText = `Highest Mark: ${max}`;
+      document.getElementById('lowest').innerText = `Lowest Mark: ${min}`;
+      document.getElementById('average').innerText = `Average Mark: ${avg}`;
+      document.getElementById('passed').innerText = `Students Passed: ${passCount}`;
+      document.getElementById('failed').innerText = `Students Failed: ${failCount}`;
+      document.getElementById('resultBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
